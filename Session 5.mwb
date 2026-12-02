@@ -1,0 +1,58 @@
+
+use coaching_class_db;
+select * from class_marks;
+
+
+# Task 1 
+# Query 1 : unique student name
+
+select 
+	distinct student_name
+from class_marks;
+
+# Ruery 2 : Show me each batch and subject combination, but don't repeat the same combination
+select distinct batch,
+    subject
+from class_marks;
+
+# Task 2 
+# Queery 1 : sorted by marks_out_of_100 in descending order
+
+select 
+	student_name,
+    subject,
+    marks_out_of_100
+from class_marks
+order by marks_out_of_100 desc;
+
+# Query 2 : ascending order for ties.the first row holds the highest mark in the table
+select 
+	student_name,
+    marks_out_of_100
+from class_marks
+order by student_name asc, marks_out_of_100 desc;
+
+# Task 3 
+# Query 1 : shows the top 5 Maths papers by marks_out_of_100
+
+select 
+	*
+from class_marks
+where subject = "Maths"
+order by marks_out_of_100 desc
+limit 5;
+
+# Task 4
+# Query 1 : 
+select 
+	*
+from class_marks
+where subject = "Maths"
+order by marks_out_of_100 desc
+limit 5 offset 5;
+
+# Qurey 2 :
+select * 
+from class_marks
+order by attendance_pct asc
+limit 3;
